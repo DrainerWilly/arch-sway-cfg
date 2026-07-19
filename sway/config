@@ -1,0 +1,351 @@
+# author: drainerwilly
+# enjoy :-)
+
+
+# Copy this to ~/.config/sway/config and edit it to your liking.
+
+# Read `man 5 sway` for a complete reference.
+
+### Variables
+#
+# Logo key. Use Mod1 for Alt.
+set $mod Mod4
+# Home row direction keys, like vim
+set $left h
+set $down j
+set $up k
+set $right l
+# Your preferred terminal emulator
+set $term kitty
+# Your preferred web browser
+set $browser flatpak run app.zen_browser.zen
+# Your preferred application launcher
+set $menu rofi -show drun
+# Your preferred file manager
+set $filemanager nautilus
+
+# Font and XWayland support
+font pango:Iosevka Term 10
+xwayland enable
+
+### Output configuration
+#
+# Default wallpaper
+output * bg /home/william/Pictures/wallpaper.png fill
+#
+# Example configuration:
+#
+#   output HDMI-A-1 resolution 1920x1080 position 1920,0
+#
+# You can get the names of your outputs by running: swaymsg -t get_outputs
+#
+# output eDP-1 scale 1.0  only change this if the display scalling is big. 14 inch laptop btw.
+
+# Window appearance
+default_border pixel 2
+default_floating_border pixel 2
+
+gaps inner 5
+gaps outer 0
+
+client.focused          #9b8d7f #9b8d7f #000000 #9b8d7f #9b8d7f
+client.focused_inactive #202020 #202020 #9b8d7f #202020 #202020
+client.unfocused        #202020 #202020 #9b8d7f #202020 #202020
+client.urgent           #d79921 #d79921 #1d2021 #d79921 #d79921
+
+### Idle configuration
+#
+# Lock after 10 minutes.
+# Turn the display off after 15 minutes.
+exec_always sh -c 'pkill swayidle || true; exec swayidle -w \
+    timeout 600 "swaylock -f -c 1d2021" \
+    timeout 900 "swaymsg output \"*\" power off" \
+        resume "swaymsg output \"*\" power on" \
+    before-sleep "swaylock -f -c 1d2021"'
+#
+# This locks the screen after 600 seconds of inactivity, turns the display off
+# after 900 seconds, turns it back on when resumed, and locks before sleep.
+
+### Input configuration
+#
+input type:touchpad {
+    dwt enabled
+    tap enabled
+    natural_scroll enabled
+    middle_emulation enabled
+}
+
+input type:keyboard {
+    xkb_layout us
+    repeat_delay 200
+    repeat_rate 50
+}
+#
+# You can also configure each device individually.
+# Read `man 5 sway-input` for more information about this section.
+
+### Session configuration
+#
+# Export the Sway environment to D-Bus and systemd user services.
+exec_always dbus-update-activation-environment --systemd \
+    WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
+
+exec_always systemctl --user import-environment \
+    WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
+
+# Uncomment these after installing the corresponding programs.
+# exec swaync
+# exec nm-applet --indicator
+# exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+
+### Key bindings
+#
+# Basics:
+#
+    # Start a terminal
+    bindsym $mod+Return exec $term
+
+    # Start Zen Browser
+    bindsym $mod+Shift+f exec $browser
+
+    # Kill focused window
+    bindsym $mod+q kill
+
+    # Start your launcher
+    bindsym $mod+d exec $menu
+
+    # Start your file manager
+    bindsym $mod+Shift+n exec $filemanager
+
+    # Drag floating windows by holding down $mod and left mouse button.
+    # Resize them with right mouse button + $mod.
+    # Despite the name, also works for non-floating windows.
+    # Change normal to inverse to use left mouse button for resizing and right
+    # mouse button for dragging.
+    floating_modifier $mod normal
+
+    # Reload the configuration file
+    bindsym $mod+Shift+r reload
+
+    # Exit sway (logs you out of your Wayland session)
+    bindsym $mod+Shift+e exec swaynag \
+        -t warning \
+        -m 'Do you want to exit Sway?' \
+        -B 'Yes, exit Sway' 'swaymsg exit'
+#
+# Moving around:
+#
+    # Move your focus around
+    bindsym $mod+$left focus left
+    bindsym $mod+$down focus down
+    bindsym $mod+$up focus up
+    bindsym $mod+$right focus right
+    # Or use $mod+[up|down|left|right]
+    bindsym $mod+Left focus left
+    bindsym $mod+Down focus down
+    bindsym $mod+Up focus up
+    bindsym $mod+Right focus right
+
+    # Move the focused window with the same, but add Shift
+    bindsym $mod+Shift+$left move left
+    bindsym $mod+Shift+$down move down
+    bindsym $mod+Shift+$up move up
+    bindsym $mod+Shift+$right move right
+    # Ditto, with arrow keys
+    bindsym $mod+Shift+Left move left
+    bindsym $mod+Shift+Down move down
+    bindsym $mod+Shift+Up move up
+    bindsym $mod+Shift+Right move right
+#
+# Workspaces:
+#
+    # Switch to workspace
+    bindsym --to-code $mod+1 workspace number 1
+    bindsym --to-code $mod+2 workspace number 2
+    bindsym --to-code $mod+3 workspace number 3
+    bindsym --to-code $mod+4 workspace number 4
+    bindsym --to-code $mod+5 workspace number 5
+    bindsym --to-code $mod+6 workspace number 6
+    bindsym --to-code $mod+7 workspace number 7
+    bindsym --to-code $mod+8 workspace number 8
+    bindsym --to-code $mod+9 workspace number 9
+    bindsym --to-code $mod+0 workspace number 10
+    # Move focused container to workspace
+    bindsym --to-code $mod+Shift+1 move container to workspace number 1
+    bindsym --to-code $mod+Shift+2 move container to workspace number 2
+    bindsym --to-code $mod+Shift+3 move container to workspace number 3
+    bindsym --to-code $mod+Shift+4 move container to workspace number 4
+    bindsym --to-code $mod+Shift+5 move container to workspace number 5
+    bindsym --to-code $mod+Shift+6 move container to workspace number 6
+    bindsym --to-code $mod+Shift+7 move container to workspace number 7
+    bindsym --to-code $mod+Shift+8 move container to workspace number 8
+    bindsym --to-code $mod+Shift+9 move container to workspace number 9
+    bindsym --to-code $mod+Shift+0 move container to workspace number 10
+    # Note: workspaces can have any name you want, not just numbers.
+    # We just use 1-10 as the default.
+#
+# Layout stuff:
+#
+    # You can "split" the current object of your focus with
+    # $mod+b or $mod+v, for horizontal and vertical splits
+    # respectively.
+    bindsym $mod+b splith
+    bindsym $mod+v splitv
+
+    # Switch the current container between different layout styles
+    bindsym $mod+w layout tabbed
+    bindsym $mod+e layout toggle split
+
+    # Make the current focus fullscreen
+    bindsym $mod+f fullscreen toggle
+
+    # Toggle the current focus between tiling and floating mode
+    bindsym $mod+Shift+space floating toggle
+
+    # Swap focus between the tiling area and the floating area
+    bindsym $mod+space focus mode_toggle
+
+    # Move focus to the parent container
+    bindsym $mod+a focus parent
+
+    # Automatically choose horizontal or vertical splits
+    exec autotiling
+#
+# Scratchpad:
+#
+    # Sway has a "scratchpad", which is a bag of holding for windows.
+    # You can send windows there and get them back later.
+
+    # Move the currently focused window to the scratchpad
+    bindsym $mod+Shift+minus move scratchpad
+
+    # Show the next scratchpad window or hide the focused scratchpad window.
+    # If there are multiple scratchpad windows, this command cycles through them.
+    bindsym $mod+minus scratchpad show
+#
+# Resizing containers:
+#
+mode "resize" {
+    # left will shrink the containers width
+    # right will grow the containers width
+    # up will shrink the containers height
+    # down will grow the containers height
+    bindsym $left resize shrink width 80 px
+    bindsym $down resize grow height 80 px
+    bindsym $up resize shrink height 80 px
+    bindsym $right resize grow width 80 px
+
+    # Return to default mode
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+bindsym $mod+r mode "resize"
+#
+# Utilities:
+#
+    # Special keys to adjust volume via PulseAudio
+    bindsym --locked XF86AudioMute exec \
+        pactl set-sink-mute @DEFAULT_SINK@ toggle
+    bindsym --locked XF86AudioLowerVolume exec \
+        pactl set-sink-volume @DEFAULT_SINK@ -5%
+    bindsym --locked XF86AudioRaiseVolume exec \
+        pactl set-sink-volume @DEFAULT_SINK@ +5%
+    bindsym --locked XF86AudioMicMute exec \
+        pactl set-source-mute @DEFAULT_SOURCE@ toggle
+
+    # Special keys to control media via playerctl
+    bindsym --locked XF86AudioPlay exec playerctl play-pause
+    bindsym --locked XF86AudioPause exec playerctl pause
+    bindsym --locked XF86AudioNext exec playerctl next
+    bindsym --locked XF86AudioPrev exec playerctl previous
+
+    # Special keys to adjust brightness via brightnessctl
+    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+    bindsym --locked XF86MonBrightnessUp exec brightnessctl set +5%
+
+    # Special key to take a screenshot with grim
+    bindsym Print exec sh -c \
+        'mkdir -p "$HOME/Pictures/Screenshots"; \
+        grim "$HOME/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png"'
+
+    # Select a region and copy it to the clipboard
+    bindsym $mod+Shift+z exec sh -c \
+        'grim -g "$(slurp)" - | wl-copy'
+
+    # Snipping tool: Super + Shift + S
+    bindsym $mod+Shift+s exec sh -c 'grim -g "$(slurp)" - | wl-copy'
+
+mode "special" {
+    # Select a region and copy it
+    bindsym s exec sh -c 'grim -g "$(slurp)" - | wl-copy', mode "default"
+
+    # Select a region and save it
+    bindsym Shift+s exec sh -c \
+        'mkdir -p "$HOME/Pictures/Screenshots"; \
+        grim -g "$(slurp)" \
+        "$HOME/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png"', \
+        mode "default"
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+z mode "special"
+
+    # Night light / yellow screen
+    exec_always sh -c 'pkill wlsunset || true; sleep 1; exec wlsunset -T 3501 -t 3500'
+
+### Status Bar:
+#
+# Read `man 5 sway-bar` for more information about this section.
+#
+# Use Waybar and ensure only one instance is running.
+exec_always sh -c 'pkill -x waybar 2>/dev/null || true; sleep 1; exec waybar'
+
+### Startup applications
+#
+# Workspace 1 — Zen Browser
+assign [app_id="app.zen_browser.zen"] workspace number 1
+exec flatpak run app.zen_browser.zen
+
+# Workspace 2 — VS Code, SSEC project
+assign [app_id="code"] workspace number 2
+assign [class="Code"] workspace number 2
+exec code "$HOME/Coding/SSEC-Dev"
+
+# Workspace 3 — Neovim in home directory
+assign [app_id="nvim-home"] workspace number 3
+exec kitty --class nvim-home --title "Neovim Home" --directory "$HOME" nvim
+
+# Workspace 4 — Blank terminal in home directory
+assign [app_id="terminal-home"] workspace number 4
+exec kitty --class terminal-home --title "Home Terminal" --directory "$HOME"
+
+# Workspace 5 — Obsidian
+assign [app_id="obsidian"] workspace number 5
+assign [app_id="md.obsidian.Obsidian"] workspace number 5
+assign [class="obsidian"] workspace number 5
+exec sh -c 'if command -v obsidian >/dev/null; then exec obsidian; else exec flatpak run md.obsidian.Obsidian; fi'
+
+# Workspace 6 — Pear Desktop / YouTube Music
+assign [app_id="^com\.github\.th-ch\.youtube-music$"] workspace number 6
+exec pear-desktop
+
+# Workspace 7 — Thunderbird
+assign [app_id="^org\.mozilla\.Thunderbird$"] workspace number 7
+exec thunderbird
+
+# Return to workspace 1 after startup applications load
+exec sh -c 'sleep 8; swaymsg workspace number 1'
+
+# Switch to applications when they request focus
+focus_on_window_activation focus
+
+### Floating windows
+#
+for_window [app_id="pavucontrol"] floating enable
+for_window [app_id="nm-connection-editor"] floating enable
+
+### System configuration fragments
+#
+include /etc/sway/config.d/*
