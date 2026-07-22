@@ -16,38 +16,40 @@ tooltip {
   background-color: #202020;
 }
 
-#clock,
-#tray,
-#cpu,
-#memory,
-#battery,
-#network,
-#pulseaudio,
-#backlight {
-  margin: 2px 2px 0px 0px;
-  padding: 2px 8px;
-}
-
-#workspaces button {
+/* Power button */
+#custom-power {
+  padding: 0 10px;
+  margin: 0 4px;
   color: #9b8d7f;
+  font-size: 17px;
 }
 
-#workspaces button.focused {
-  background-color: #9b8d7f;
-  color: #202020;
+#custom-power:hover {
+  background-color: #302e2c;
+  color: #d5c4b2;
 }
 
-#workspaces button.active {
+/* Power dropdown menu */
+menu {
+  padding: 6px;
   background-color: #202020;
   color: #9b8d7f;
+  border: 1px solid #4a4540;
+  border-radius: 6px;
 }
 
-#battery,
-#tray,
-#clock,
-#cpu,
-#pulseaudio,
-#memory {
-  /* background-color: none; */
-  color: #9b8d7f;
+menuitem {
+  padding: 7px 18px;
+  border-radius: 4px;
+}
+
+menuitem:hover {
+  background-color: #302e2c;
+  color: #d5c4b2;
+}
+
+menu separator {
+  margin: 5px 8px;
+  min-height: 1px;
+  background-color: #4a4540;
 }
