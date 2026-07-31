@@ -1,4 +1,4 @@
-# author: drainerwilly
+# author: DrainerWilly
 # enjoy :-)
 
 
@@ -25,7 +25,7 @@ set $menu rofi -show drun
 set $filemanager nautilus
 
 # Font and XWayland support
-font pango:Iosevka Term 10
+font pango:Iosevka Term 12
 xwayland enable
 
 ### Output configuration
@@ -307,33 +307,6 @@ exec_always sh -c 'pkill -x waybar 2>/dev/null || true; sleep 1; exec waybar'
 # Workspace 1 — Zen Browser
 assign [app_id="app.zen_browser.zen"] workspace number 1
 exec flatpak run app.zen_browser.zen
-
-# Workspace 2 — VS Code, SSEC project
-assign [app_id="code"] workspace number 2
-assign [class="Code"] workspace number 2
-exec code "$HOME/Coding/SSEC-Dev"
-
-# Workspace 3 — Neovim in home directory
-assign [app_id="nvim-home"] workspace number 3
-exec kitty --class nvim-home --title "Neovim Home" --directory "$HOME" nvim
-
-# Workspace 4 — Blank terminal in home directory
-assign [app_id="terminal-home"] workspace number 4
-exec kitty --class terminal-home --title "Home Terminal" --directory "$HOME"
-
-# Workspace 5 — Obsidian
-assign [app_id="obsidian"] workspace number 5
-assign [app_id="md.obsidian.Obsidian"] workspace number 5
-assign [class="obsidian"] workspace number 5
-exec sh -c 'if command -v obsidian >/dev/null; then exec obsidian; else exec flatpak run md.obsidian.Obsidian; fi'
-
-# Workspace 6 — Pear Desktop / YouTube Music
-assign [app_id="^com\.github\.th-ch\.youtube-music$"] workspace number 6
-exec pear-desktop
-
-# Workspace 7 — Thunderbird
-assign [app_id="^org\.mozilla\.Thunderbird$"] workspace number 7
-exec thunderbird
 
 # Return to workspace 1 after startup applications load
 exec sh -c 'sleep 8; swaymsg workspace number 1'
